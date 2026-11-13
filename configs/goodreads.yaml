@@ -1,0 +1,43 @@
+dataset:
+  name: instructrec-goodreads
+  data_format: processed
+  data_dir: ../data/processed/instructrec-goodreads
+  seed: 42
+pruner:
+  mode: llm_rules
+  domain: books
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY
+  base_url_env: OPENAI_BASE_URL
+memory:
+  k: 16
+  tau: 1800
+  n_facets: 7
+  mix_min_users: 4
+  mix_min_items: 6
+  fanout_cap: 8
+  enable_temporal_weighting: false
+train:
+  eval_feedback: gt
+  parallel_workers: 8
+  warmup_parallel_workers: 8
+warmup:
+  enabled: true
+  rounds: 2
+evolution:
+  enabled: false
+  user_strategy_sync:
+    enabled: true
+    mode: lightweight
+eval:
+  candidate_size: 10
+  n_eval_users: null
+features:
+  skill_reranker: true
+  listwise: true
+  stat_skill: true
+  sync_during_warmup: true
+  sync_during_eval: false
+  facet_filter: true
