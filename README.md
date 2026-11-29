@@ -1,11 +1,8 @@
 # SAGER
 
-Unofficial community implementation of SAGER for skill-guided recommendation.
+Unofficial community implementation of [**Personalizing How Recommendation Agents Reason: Self-Evolving Per-User Skills for Recommendation Agents**](https://aclanthology.org/2026.findings-emnlp.872/) (Findings of EMNLP 2026).
 
-## Paper
-
-- **EMNLP 2026:** *Personalizing How Recommendation Agents Reason: Self-Evolving Per-User Skills for Recommendation Agents*
-- **arXiv:** [*SAGER: Self-Evolving User Policy Skills for Recommendation Agent*](https://arxiv.org/abs/2604.14972)
+**arXiv preprint:** [SAGER: Self-Evolving User Policy Skills for Recommendation Agent](https://arxiv.org/abs/2604.14972)
 
 ## Overview
 
