@@ -2,6 +2,8 @@
 
 Unofficial community implementation of [**Personalizing How Recommendation Agents Reason: Self-Evolving Per-User Skills for Recommendation Agents**](https://aclanthology.org/2026.findings-emnlp.872/) (Findings of EMNLP 2026).
 
+🌐 **[Explore the SAGER project page](https://jove-zhen.github.io/SAGER/)** — See the paper figures, four-stage method, interactive ranking example, and published results.
+
 **arXiv preprint:** [SAGER: Self-Evolving User Policy Skills for Recommendation Agent](https://arxiv.org/abs/2604.14972)
 
 ## Overview
