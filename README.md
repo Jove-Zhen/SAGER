@@ -4,21 +4,21 @@ Unofficial community implementation of [**Personalizing How Recommendation Agent
 
 🌐 **[Explore the SAGER project page](https://jove-zhen.github.io/SAGER/)** — See the paper figures, four-stage method, interactive ranking example, and published results.
 
-**arXiv preprint:** [SAGER: Self-Evolving User Policy Skills for Recommendation Agent](https://arxiv.org/abs/2604.14972)
+📄 **arXiv preprint:** [SAGER: Self-Evolving User Policy Skills for Recommendation Agent](https://arxiv.org/abs/2604.14972)
 
 ## Overview
 
-Recommendation agents often keep user-specific memories while applying the same reasoning rules to everyone. SAGER represents each user's decision policy as an evolving set of natural-language skills. Feedback from interactions is used to revise those skills, so personalization affects how candidates are compared as well as which preferences are remembered. A compact skill representation is supplied to the agent during recommendation.
+💡 **Core idea.** Give each user a personal policy skill that guides how a recommendation agent compares candidates. The agent revises the skill from feedback and uses a compact version when ranking.
 
 ## Method
 
-- Maintain a per-user policy skill alongside interaction history and memory.
-- Refine skills during warm-up using feedback and comparisons between target and alternative items.
-- Inject compact skills into listwise reasoning over recommendation candidates.
+- 🧠 **Maintain a personal skill** alongside interaction history and memory.
+- 🔄 **Refine the skill during warm-up** using feedback and comparisons between target and alternative items.
+- 📋 **Rank candidates together** using the compact skill to guide listwise reasoning.
 
 ## Installation
 
-Requires Python 3.9 or newer. From the repository root:
+📦 **Requires Python 3.9 or newer.** From the repository root:
 
 ```bash
 python3 -m venv .venv
@@ -28,7 +28,7 @@ python3 -m pip install -e .
 
 ## Data
 
-Use the [InstructRec/iAgent](https://github.com/agiresearch/iAgent) datasets in processed TSV format:
+🗂️ **Dataset format.** Use the [InstructRec/iAgent](https://github.com/agiresearch/iAgent) datasets in processed TSV format:
 
 | File | Required columns |
 |---|---|
@@ -52,6 +52,8 @@ The mapping requires `item_id` (or `index`) and `title`. The output directory mu
 
 ## Run
 
+▶️ **Yelp quick start.** Check the input files first, then run the evaluation on 150 users.
+
 ```bash
 export OPENAI_API_KEY="your-api-key"
 
@@ -69,10 +71,10 @@ sager run \
 
 ## Settings
 
-Configurations for Books, Goodreads, MovieTV, and Yelp are in `configs/`. Defaults use `gpt-4o-mini`, 10 candidates, 8 workers, and 2 warm-up rounds. Warm-up may require multiple rounds depending on the dataset; adjust `warmup.rounds` accordingly.
+⚙️ **Defaults.** Configurations for Books, Goodreads, MovieTV, and Yelp are in `configs/`. Defaults use `gpt-4o-mini`, 10 candidates, 8 workers, and 2 warm-up rounds. Warm-up may require multiple rounds depending on the dataset; adjust `warmup.rounds` accordingly.
 
 Neighbor pruning is controlled by `pruner.domain`, set to `books` in the supplied configurations. Personal skills stay fixed during testing. The default `train.eval_feedback: gt` allows post-ranking memory updates; set it to `none` to disable them.
 
 ## Outputs
 
-Each evaluation creates a fresh directory under `runs/` with metrics, evaluation traces, token usage, logs, and generated personal skills in `user_skills/`.
+📁 **Run artifacts.** Each evaluation creates a fresh directory under `runs/` with metrics, evaluation traces, token usage, logs, and generated personal skills in `user_skills/`.
