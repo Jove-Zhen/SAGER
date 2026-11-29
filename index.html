@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#162a43">
+<meta name="description" content="SAGER gives personalized recommendation agents self-evolving per-user policy skills. Read the research and find the unofficial community implementation on GitHub.">
+<meta property="og:title" content="SAGER: Personalized recommendation with self-evolving skills">
+<meta property="og:description" content="What a recommendation agent remembers and how it makes decisions can both be personalized.">
+<meta property="og:type" content="website">
+<title>SAGER — Personalized Recommendation with Self-Evolving Skills</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23162a43'/%3E%3Cpath d='M8 12l8-4 8 4-8 4zm0 5l8 4 8-4M8 22l8 4 8-4' fill='none' stroke='white' stroke-width='1.7'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #172638;
+  --muted: #425160;
+  --navy: #162a43;
+  --teal: #085d52;
+  --navy-rule: #738399;
+  --gold: #f2ca62;
+  --rule: #aab4bf;
+  --white: #fff;
+  --sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--white); font: 1rem/1.65 var(--sans); }
+h1,h2,h3,p,figure,dl,dd { margin: 0; }
+h1,h2,h3 { font-weight: 600; line-height: 1.2; }
+h1 { font-size: clamp(2.05rem,3.6vw,3.1rem); font-weight: 550; text-wrap: balance; }
+h2 { font-size: clamp(1.65rem,3.2vw,2.6rem); }
+h3 { font-size: clamp(1.1rem,1.9vw,1.35rem); }
+p { color: var(--muted); }
+strong, th { font-weight: 650; }
+a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible { outline: 3px solid #c4810a; outline-offset: 4px; }
+button { font: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1100px,calc(100% - 64px)); margin-inline: auto; }
+.skip { position: absolute; top: -60px; left: 10px; padding: 8px 12px; background: white; z-index: 5; }
+.skip:focus { top: 8px; }
+.mast { border-bottom: 1px solid var(--rule); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; }
+.brand { color: var(--navy); font-size: 1.16rem; font-weight: 700; text-decoration: none; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 7px 25px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { color: var(--ink); font-size: .94rem; text-decoration: none; }
+.nav ul a:hover { text-decoration: underline; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 7px 15px; border: 1px solid var(--teal); border-radius: 4px; color: var(--white); background: var(--teal); font-weight: 600; text-decoration: none; }
+.button:hover { color: var(--teal); background: white; }
+.button.secondary { color: var(--ink); border-color: var(--rule); background: var(--white); }
+.button.secondary:hover { border-color: var(--teal); color: var(--teal); }
+.hero { background: var(--navy); color: white; }
+.hero-grid { display: grid; grid-template-columns: 1.45fr .85fr; align-items: center; gap: clamp(24px,6vw,82px); padding-block: clamp(36px,6vw,76px); }
+.kicker { display: block; color: var(--teal); font-size: .9rem; font-weight: 650; margin-bottom: 10px; }
+.hero .kicker, .hero .idea-label { color: var(--gold); }
+.hero p { color: white; }
+.hero .lead { font-size: clamp(1.02rem,1.7vw,1.13rem); max-width: 59ch; margin-top: 17px; }
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 21px; }
+.hero .button { border-color: white; background: white; color: var(--navy); }
+.hero .button:hover { background: var(--gold); border-color: var(--gold); }
+.idea { border-left: 1px solid var(--navy-rule); padding-left: 23px; }
+.idea-label { font-size: .875rem; font-weight: 650; margin-bottom: 8px; }
+.idea h2 { font-size: clamp(1.2rem,2.7vw,1.85rem); line-height: 1.35; }
+.idea p:last-child { margin-top: 12px; line-height: 1.55; }
+.section { padding-block: clamp(36px,5.5vw,70px); scroll-margin-top: 15px; }
+.section + .section { border-top: 1px solid var(--rule); }
+.section-head { max-width: 77ch; margin-bottom: 23px; }
+.section-head p:last-child { margin-top: 12px; }
+.two-col { display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(20px,4vw,48px); align-items: start; }
+.concept-list > div { padding-block: 12px; border-top: 1px solid var(--rule); }
+.concept-list dt { font-weight: 650; margin-bottom: 3px; }
+.concept-list dd { color: var(--muted); }
+.paper-figure { min-width: 0; }
+.paper-figure a { display: block; }
+.paper-figure img { width: 100%; background: white; }
+.paper-figure figcaption { color: var(--muted); font-size: .9rem; margin-top: 11px; line-height: 1.55; }
+.paper-figure figcaption a { display: inline; }
+.figure-wide { border: 1px solid var(--rule); padding: clamp(10px,2vw,21px); }
+.method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; margin-top: 27px; }
+.step { min-width: 0; border-top: 3px solid var(--teal); padding-top: 12px; }
+.step h3 { margin-bottom: 9px; }
+.step p { margin-bottom: 10px; }
+.step dl { display: grid; grid-template-columns: 4.25rem 1fr; gap: 5px 10px; font-size: .94rem; line-height: 1.5; }
+.step dt { color: var(--teal); font-weight: 650; }
+.step dd { color: var(--muted); }
+.example { background: var(--teal); color: white; }
+.example .kicker { color: var(--gold); }
+.example .section-head p:last-child { color: white; }
+.example .two-col { grid-template-columns: 1fr 1fr; }
+.example-input { color: white; border: 1px solid white; padding: 15px 17px; }
+.example-input + .example-input { margin-top: 12px; }
+.example-input dt { color: var(--gold); font-weight: 650; margin-bottom: 4px; }
+.example-output { color: var(--ink); background: white; padding: 16px 17px; min-width: 0; }
+.example-output h3 { margin-bottom: 9px; }
+.segmented { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+.segmented button { padding: 5px 9px; min-height: 38px; border: 1px solid var(--rule); background: white; color: var(--ink); cursor: pointer; border-radius: 4px; font-size: .9rem; }
+.segmented button[aria-pressed="true"] { background: var(--navy); color: white; border-color: var(--navy); }
+.ranks { margin: 0; padding-left: 1.35rem; }
+.ranks li { padding: 4px 0 6px; border-bottom: 1px solid var(--rule); }
+.ranks li::marker { color: var(--teal); font-weight: 650; }
+.ranks span { display: block; color: var(--muted); font-size: .9rem; }
+.ranking-note { color: var(--muted); font-size: .9rem; min-height: 3em; margin-top: 9px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; line-height: 1.5; font-size: .95rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; margin-bottom: 8px; color: var(--muted); }
+thead { color: white; background: var(--navy); }
+th,td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+td:last-child { color: var(--teal); font-weight: 650; white-space: nowrap; }
+.result-reading { margin-top: 13px; font-size: .95rem; max-width: 83ch; }
+.results-extra { display: grid; grid-template-columns: 1.12fr .88fr; gap: 24px; margin-top: 25px; }
+.results-extra article { border-top: 2px solid var(--teal); padding-top: 12px; min-width: 0; }
+.results-extra h3 { margin-bottom: 7px; }
+.results-extra figure { margin-top: 10px; }
+.papers { border-top: 1px solid var(--rule); }
+.paper-list { list-style: none; padding: 0; margin: 0; }
+.paper-list li { border-top: 1px solid var(--rule); padding: 12px 0 14px; }
+.paper-list .kicker { margin-bottom: 4px; }
+.paper-list a { font-weight: 600; }
+.author-line { margin-top: 14px; max-width: 80ch; }
+.start { color: white; background: var(--navy); }
+.start .kicker { color: var(--gold); }
+.start p, .start a:not(.button) { color: white; }
+.start .two-col { grid-template-columns: .95fr 1.05fr; }
+.start-list { margin: 0; padding-left: 1.3rem; }
+.start-list li + li { margin-top: 8px; }
+.start-note { margin-top: 15px; font-size: .94rem; }
+.terminal { border: 1px solid var(--navy-rule); min-width: 0; }
+.terminal-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 7px; padding: 9px 11px; border-bottom: 1px solid var(--navy-rule); }
+.copy { background: white; color: var(--ink); padding: 4px 8px; font-size: .9rem; border: 1px solid white; border-radius: 3px; cursor: pointer; }
+.copy:hover { background: var(--gold); border-color: var(--gold); }
+pre { overflow-x: auto; margin: 0; padding: 13px; font: .875rem/1.65 var(--mono); }
+pre code { font: inherit; }
+footer { border-top: 1px solid var(--rule); }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 15px; padding-block: 15px; font-size: .9rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 750px) {
+  .wrap { width: min(580px,calc(100% - 32px)); }
+  .nav { gap: 8px 16px; flex-wrap: wrap; padding-block: 8px; }
+  .nav ul { order: 3; width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3px 10px; }
+  .nav ul a { font-size: .875rem; }
+  .hero-grid,.two-col,.method-grid,.results-extra,.example .two-col,.start .two-col { grid-template-columns: minmax(0,1fr); }
+  .idea { margin-top: 0; padding-left: 13px; }
+  .section-head { margin-bottom: 17px; }
+  .method-grid { gap: 16px; }
+  th,td { padding: 7px; }
+}
+@media print {
+  .hero,.example,.start,thead { background: white; color: var(--ink); }
+  .hero p,.start p,.start a:not(.button),.example .section-head p:last-child,.example-input,.example-input dt,
+  .hero .kicker,.hero .idea-label,.start .kicker,.example .kicker { color: var(--ink); }
+  .button,.nav { display: none; }
+  .paper-figure,.step { break-inside: avoid; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <nav class="wrap nav" aria-label="Main navigation">
+    <a class="brand" href="#top">SAGER</a>
+    <ul>
+      <li><a href="#idea">Core idea</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#example">Example</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#papers">Papers</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="content">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">SAGER · Findings of EMNLP 2026</p>
+        <h1>Personalized recommendation agents with self-evolving skills</h1>
+        <p class="lead">SAGER gives a recommendation agent a separate policy skill for each user. The skill captures how that user makes choices and guides candidate ranking. Future choices provide feedback to refine it.</p>
+        <div class="actions">
+          <a class="button" href="https://aclanthology.org/2026.findings-emnlp.872/">Read the paper</a>
+        </div>
+      </div>
+      <aside class="idea" aria-label="Key distinction">
+        <p class="idea-label">The key distinction</p>
+        <h2>Memory supplies evidence.<br>A skill guides the decision.</h2>
+        <p>Two users can ask for the same kind of recommendation and favor different trade-offs. Their skills tell the agent which differences to pay attention to.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="section" id="idea" aria-labelledby="idea-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Core idea</p>
+        <h2 id="idea-title">Personalize the way an agent ranks</h2>
+        <p>Recommendation agents can maintain different memories for each user while still using the same ranking instructions. SAGER adds a per-user policy skill: a natural-language description of what to prioritize when several candidates satisfy the request.</p>
+      </header>
+      <div class="two-col">
+        <dl class="concept-list">
+          <div><dt>Memory: what the user has done</dt><dd>The user’s history and signals from related users and items provide evidence, such as which venues the user visited and what those venues have in common.</dd></div>
+          <div><dt>Policy skill: how the user chooses</dt><dd>The skill describes preferences and decision criteria. For example, when two cafés fit the request, the user may value quiet seating more than popularity.</dd></div>
+          <div><dt>Evolution: how new evidence changes the skill</dt><dd>Repeated choices can confirm a preference. New signals start as tentative, and a conflicting choice lowers confidence without replacing the full skill.</dd></div>
+        </dl>
+        <figure class="paper-figure">
+          <a href="assets/paper-motivation.png" target="_blank" rel="noopener" aria-label="Open the original motivation figure at full size">
+            <img src="assets/paper-motivation.png" width="2200" height="1003" alt="Left: agents use separate user memories and a shared fixed policy. Right: each SAGER user has dedicated memory and an evolving skill that is supplied to the agent.">
+          </a>
+          <figcaption><strong>Motivation.</strong> The left panel shares one policy across users; the right adds a skill that evolves separately for each user. <a href="https://aclanthology.org/2026.findings-emnlp.872.pdf">Paper Figure 1</a>.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Method</p>
+        <h2 id="method-title">From a user request to an updated skill</h2>
+        <p>A ranking request supplies an instruction and a candidate list. SAGER retrieves relevant context and a compact personal skill, ranks the candidates together, then uses any observed selection to revise the full skill for future recommendations.</p>
+      </header>
+
+      <figure class="paper-figure figure-wide">
+        <a href="assets/paper-framework.png" target="_blank" rel="noopener" aria-label="Open the original SAGER framework figure at full size">
+          <img src="assets/paper-framework.png" width="2200" height="996" alt="SAGER's four-stage pipeline: retrieve collaborative context, extract a short skill from a full per-user document, reason over the candidate list, and evolve the full skill using feedback." loading="lazy">
+        </a>
+        <figcaption><strong>Four-stage framework.</strong> Context from the user–item graph and the compact working skill feed the ranker. After feedback becomes available, the skill update is merged into the full document. <a href="https://aclanthology.org/2026.findings-emnlp.872.pdf">Paper Figure 2</a>. Select the figure to enlarge it.</figcaption>
+      </figure>
+
+      <div class="method-grid">
+        <article class="step">
+          <h3>Retrieve collaborative evidence</h3>
+          <p>The memory agent gathers relevant neighbors from the user–item graph and summarizes the signals that help answer the current request.</p>
+          <dl><dt>Input</dt><dd>User instruction, personal memory, and user–item graph.</dd><dt>Output</dt><dd>Preference facets that the ranker can consider alongside candidate attributes.</dd></dl>
+        </article>
+        <article class="step">
+          <h3>Extract a compact working skill</h3>
+          <p>SAGER initializes the full skill from a domain template and preference signals in the metadata of items the user previously interacted with. At ranking time, the working skill includes a few confident themes and a style cue to keep the current request in focus.</p>
+          <dl><dt>Input</dt><dd>The current user’s full policy skill.</dd><dt>Output</dt><dd>A compact working skill for the upcoming ranking.</dd></dl>
+        </article>
+        <article class="step">
+          <h3>Reason over the full candidate list</h3>
+          <p>The ranker compares items together (listwise ranking). The working skill helps resolve close calls between items that otherwise meet the instruction.</p>
+          <dl><dt>Input</dt><dd>Instruction, preference facets, working skill, and candidate information.</dd><dt>Output</dt><dd>An ordered list of candidates.</dd></dl>
+        </article>
+        <article class="step">
+          <h3>Evolve the full skill from feedback</h3>
+          <p>Once a selection is observed, the updater compares the chosen item with unchosen alternatives. It reinforces supported rules, records new hypotheses, and weakens rules only when the choice contradicts them.</p>
+          <dl><dt>Input</dt><dd>The observed choice, alternative items, and the current full skill.</dd><dt>Output</dt><dd>A revised skill that retains useful earlier preferences.</dd></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section example" id="example" aria-labelledby="example-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Illustrative example</p>
+        <h2 id="example-title">What changes when the agent has a skill?</h2>
+        <p>This café example uses fictional items and rankings. Both views use the same request and candidate set. The second view shows how a learned personal preference can resolve a close comparison.</p>
+      </header>
+      <div class="two-col">
+        <div>
+          <dl class="example-input"><dt>Current request</dt><dd>“Find a café for a relaxed catch-up.”</dd></dl>
+          <dl class="example-input"><dt>Earlier feedback</dt><dd>On prior occasions, the user chose quiet cafés with comfortable seating over busier alternatives.</dd></dl>
+          <dl class="example-input"><dt>Learned personal skill</dt><dd>When cafés otherwise fit the request, prefer a quiet space where people can sit and talk comfortably.</dd></dl>
+        </div>
+        <div class="example-output">
+          <h3>Candidate ranking</h3>
+          <div class="segmented" role="group" aria-label="Example ranking mode">
+            <button type="button" id="memory-mode" aria-pressed="false">Memory only</button>
+            <button type="button" id="skill-mode" aria-pressed="true">Memory + skill</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <ol class="ranks" id="ranking">
+              <li data-item="corner"><strong>Corner Reading Room</strong><span>Quiet, comfortable seating</span></li>
+              <li data-item="market"><strong>Market Street Coffee</strong><span>Popular, busy counter service</span></li>
+              <li data-item="station"><strong>Station Espresso</strong><span>Fast stop, limited seating</span></li>
+            </ol>
+            <p class="ranking-note" id="ranking-note">The personal skill gives the quiet café an edge because the request is for a relaxed conversation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Published experiments</p>
+        <h2 id="results-title">How much does the skill improve ranking?</h2>
+        <p>The EMNLP paper ranks 10 candidates per request: one held-out positive and nine sampled negatives. Hit@1 (H@1) is the fraction of requests for which the held-out item ranks first. The table compares SAGER with the strongest H@1 baseline in the paper’s main tables.</p>
+      </header>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Published Hit at 1 results">
+        <table>
+          <caption>H@1 scores and relative gains reported in the EMNLP paper</caption>
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Baseline</th><th scope="col">SAGER</th><th scope="col">Relative gain</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Goodreads</th><td>0.3999</td><td>0.4593</td><td>+14.85%</td></tr>
+            <tr><th scope="row">Yelp</th><td>0.4869</td><td>0.5227</td><td>+7.35%</td></tr>
+            <tr><th scope="row">MovieTV</th><td>0.5885</td><td>0.6284</td><td>+6.78%</td></tr>
+            <tr><th scope="row">Books</th><td>0.5113</td><td>0.5215</td><td>+1.99%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="result-reading">The gains are relative changes, not percentage-point differences. These are results from <a href="https://aclanthology.org/2026.findings-emnlp.872.pdf">Tables 1 and 2 of the paper</a>; they are not a new evaluation of the community code.</p>
+      <div class="results-extra">
+        <article>
+          <h3>Why two warm-up rounds?</h3>
+          <p>In the paper’s sensitivity study, H@1 peaked at two warm-up rounds on each of the four datasets tested. The first round can introduce a tentative rule; the next gives the user an opportunity to confirm it. The result supports two rounds as a starting point for the reported setup.</p>
+          <figure class="paper-figure">
+            <a href="assets/paper-warmup.png" target="_blank" rel="noopener" aria-label="Open the original warm-up experiment figure at full size">
+              <img src="assets/paper-warmup.png" width="2200" height="811" alt="The paper's sensitivity curves show Hit@1, Hit@3, and Hit@5 at zero to three warm-up rounds. All four datasets peak at two rounds for Hit@1." loading="lazy">
+            </a>
+            <figcaption>Warm-up sensitivity reported in the <a href="https://aclanthology.org/2026.findings-emnlp.872.pdf">paper</a>. The highlighted band marks the adopted two-round default.</figcaption>
+          </figure>
+        </article>
+        <article>
+          <h3>Does it work with other agents?</h3>
+          <p>In a separate experiment, the authors added the policy skill to three recommendation agents with different memory setups: no memory, a static profile, and dynamic memory. The paper reports relative H@1 gains of roughly 9–12% across those settings. This comparison changes the skill layer while keeping the rest of each host agent fixed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section papers" id="papers" aria-labelledby="papers-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Publication</p>
+        <h2 id="papers-title">Read the paper</h2>
+        <p>The conference version describes how SAGER uses self-evolving per-user skills to personalize recommendation decisions. The earlier preprint is available under its original title.</p>
+      </header>
+      <ul class="paper-list">
+        <li><span class="kicker">Findings of EMNLP 2026</span><a href="https://aclanthology.org/2026.findings-emnlp.872/">Personalizing How Recommendation Agents Reason: Self-Evolving Per-User Skills for Recommendation Agents</a></li>
+        <li><span class="kicker">arXiv preprint</span><a href="https://arxiv.org/abs/2604.14972">SAGER: Self-Evolving User Policy Skills for Recommendation Agent</a></li>
+      </ul>
+      <p class="author-line"><strong>Paper authors:</strong> Zhen Tao, Riwei Lai, Chenyun Yu, Weixin Chen, Li Chen, Beibei Kong, Lei Cheng, Chengxiang Zhuo, Zang Li, and Qingqiang Sun.</p>
+    </div>
+  </section>
+
+  <section class="section start" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Unofficial community implementation</p>
+        <h2 id="start-title">Run an evaluation with the community code</h2>
+        <p>An unofficial community implementation of SAGER is available on GitHub. It includes data preprocessing and evaluation presets for Goodreads, Yelp, MovieTV, and Books. The commands below are for that repository.</p>
+        <div class="actions">
+          <a class="button secondary" href="https://github.com/Jove-Zhen/SAGER">View community implementation on GitHub</a>
+        </div>
+      </header>
+      <div class="two-col">
+        <div>
+          <ol class="start-list">
+            <li>Install with Python 3.9 or newer using the commands shown.</li>
+            <li><a href="https://github.com/Jove-Zhen/SAGER#data">Prepare a dataset</a> with matching <code>.inter</code>, <code>.meta</code>, and <code>.instruction</code> files. The Yelp example expects the prefix <code>instructrec-yelp</code> in <code>data/processed/instructrec-yelp</code>.</li>
+            <li>Run <code>sager preflight</code> to validate inputs without calling a model. Set <code>OPENAI_API_KEY</code> in your shell before starting <code>sager run</code>.</li>
+          </ol>
+          <p class="start-note">The default is two warm-up rounds for skill refinement. Personal skills stay fixed during final evaluation; optional feedback can update memory after each ranking is produced.</p>
+          <p class="start-note">Each run creates a fresh directory under <code>runs/</code> with metrics, traces, and generated skills. Change <code>warmup.rounds</code> in the selected YAML file if needed. Omit <code>--users</code> for the full cohort.</p>
+        </div>
+        <div class="terminal" aria-label="Installation and example commands">
+          <div class="terminal-head"><strong>Install and run Yelp</strong><button class="copy" id="copy" type="button">Copy commands</button></div>
+          <pre tabindex="0"><code id="commands">git clone https://github.com/Jove-Zhen/SAGER.git
+cd SAGER
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -e .
+
+# After preparing the Yelp dataset:
+sager preflight --config configs/yelp.yaml \
+  --data-dir data/processed/instructrec-yelp
+
+# After configuring OPENAI_API_KEY:
+sager run --config configs/yelp.yaml \
+  --data-dir data/processed/instructrec-yelp --users 150</code></pre>
+          <span id="copy-status" class="sr-only" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot"><p>SAGER · Research overview and unofficial community code</p><a href="https://github.com/Jove-Zhen/SAGER">Jove-Zhen/SAGER</a></div>
+</footer>
+
+<script>
+(() => {
+  const list = document.getElementById('ranking');
+  const items = new Map(Array.from(list.children, item => [item.dataset.item, item]));
+  const memory = document.getElementById('memory-mode');
+  const skill = document.getElementById('skill-mode');
+  const note = document.getElementById('ranking-note');
+  const messages = {
+    memory: 'Without the personal skill, this illustrative ordering places the popular café first.',
+    skill: 'The personal skill gives the quiet café an edge because the request is for a relaxed conversation.'
+  };
+  const setMode = useSkill => {
+    const order = useSkill ? ['corner','market','station'] : ['market','corner','station'];
+    list.replaceChildren(...order.map(key => items.get(key)));
+    memory.setAttribute('aria-pressed', String(!useSkill));
+    skill.setAttribute('aria-pressed', String(useSkill));
+    note.textContent = useSkill ? messages.skill : messages.memory;
+  };
+  memory.addEventListener('click', () => setMode(false));
+  skill.addEventListener('click', () => setMode(true));
+
+  const copy = document.getElementById('copy');
+  const commands = document.getElementById('commands');
+  const status = document.getElementById('copy-status');
+  let reset;
+  copy.addEventListener('click', async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(commands.textContent);
+      copied = true;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(commands);
+      const selection = window.getSelection();
+      if (selection) {
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) selection.removeAllRanges();
+      }
+    }
+    copy.textContent = copied ? 'Copied' : 'Selected';
+    status.textContent = copied ? 'Commands copied.' : 'Commands selected. Use your browser copy shortcut.';
+    clearTimeout(reset);
+    reset = setTimeout(() => { copy.textContent = 'Copy commands'; }, 2200);
+  });
+})();
+</script>
+</body>
+</html>
