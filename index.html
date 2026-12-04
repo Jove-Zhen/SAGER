@@ -46,6 +46,7 @@ main { padding-bottom: 2.5rem; }
 figure { margin: .9rem 0 .7rem; }
 figcaption { margin-top: .45rem; }
 .flow-figure { max-width: 31rem; margin-inline: auto; }
+.result-comparison { max-width: 40rem; margin-inline: auto; }
 .equations { margin: .95rem 0; padding-left: .9rem; border-left: 2px solid var(--rule); }
 .equations p { margin: 0 0 .35rem; }
 .equations .formula-key { color: var(--muted); font-size: 1.05rem; margin: 0; }
@@ -167,9 +168,15 @@ pre code { font: inherit; }
     <section class="section" id="results" aria-labelledby="results-title">
       <h2 id="results-title">Hit@1 on four datasets</h2>
       <p>The main experiments use GPT-4o mini to rank ten items per request, with one held-out item and nine sampled negatives. Hit@1 measures the share of requests where the held-out item ranks first. On Yelp, it rises from 48.69% to 52.27%, a gain of 3.58 percentage points over the strongest reported baseline.</p>
+      <figure class="result-comparison">
+        <a href="assets/sager-h1-comparison.png" target="_blank" rel="noopener" aria-label="Open the Hit at 1 comparison at full size">
+          <img src="assets/sager-h1-comparison.png" width="1344" height="768" alt="SAGER improves Hit at 1 over the strongest baseline by 5.94 percentage points on Goodreads, 3.58 on Yelp, 3.99 on MovieTV, and 1.02 on Books." loading="lazy">
+        </a>
+        <figcaption>Each pair compares SAGER with the strongest Hit@1 baseline. Gains are in percentage points. <a href="https://aclanthology.org/2026.findings-emnlp.872.pdf#page=6">Paper Tables 1 and 2</a></figcaption>
+      </figure>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Published Hit at 1 results">
         <table>
-          <caption>H@1 scores and relative gains from <a href="https://aclanthology.org/2026.findings-emnlp.872.pdf#page=6">Paper Tables 1 and 2</a></caption>
+          <caption>H@1 scores and relative gains reported in the paper</caption>
           <thead><tr><th scope="col">Dataset</th><th scope="col">Baseline</th><th scope="col">SAGER</th><th scope="col">Relative gain</th></tr></thead>
           <tbody>
             <tr><th scope="row">Goodreads</th><td>0.3999</td><td>0.4593</td><td>+14.85%</td></tr>
