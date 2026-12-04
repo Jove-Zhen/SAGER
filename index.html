@@ -45,6 +45,7 @@ main { padding-bottom: 2.5rem; }
 .section { margin-top: 26px; scroll-margin-top: 18px; }
 figure { margin: .9rem 0 .7rem; }
 figcaption { margin-top: .45rem; }
+.flow-figure { max-width: 31rem; margin-inline: auto; }
 .equations { margin: .95rem 0; padding-left: .9rem; border-left: 2px solid var(--rule); }
 .equations p { margin: 0 0 .35rem; }
 .equations .formula-key { color: var(--muted); font-size: 1.05rem; margin: 0; }
@@ -136,6 +137,12 @@ pre code { font: inherit; }
         <p><var>S</var><sub>u</sub>′ = Merge(<var>S</var><sub>u</sub>, <var>Δ</var><sub>u</sub>)</p>
         <p class="formula-key"><var>Δ</var><sub>u</sub> is the set of proposed changes that the merge applies to the full skill.</p>
       </div>
+      <figure class="flow-figure">
+        <a href="assets/sager-ranking-flow.png" target="_blank" rel="noopener" aria-label="Open the ranking and feedback flow at full size">
+          <img src="assets/sager-ranking-flow.png" width="1280" height="1079" alt="Request, candidates, retrieved evidence, and a compact user skill feed ranking. A later choice is compared with alternatives and the changes are merged into the full skill." loading="lazy">
+        </a>
+        <figcaption>The agent ranks with the skill it already has. Later feedback can refine that skill.</figcaption>
+      </figure>
       <p>One Yelp case in the paper illustrates both kinds of change. A preference for highly rated venues moves from low to medium confidence after the first warm-up round, then to high after the second. The second round also adds Indian cuisine as a tentative preference. The rating preference is eligible for the working skill, while the new cuisine preference stays in the full skill. <a href="https://aclanthology.org/2026.findings-emnlp.872.pdf#page=21">Paper case study</a>.</p>
       <details id="example">
         <summary>Try the café example</summary>
